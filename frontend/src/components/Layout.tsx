@@ -5,7 +5,7 @@ import { useAuth } from "../lib/auth";
 import { statusNum } from "../lib/format";
 import { Bar } from "./ui";
 import { LangSwitch, t } from "../lib/i18n";
-import { IBell, IBriefcase, IChat, IFile, IGrid, IList, IPause, IPlug, IPlus, IShield, ISliders, ISpark, IStar, IUsers } from "./Icons";
+import { IBell, IBriefcase, IChat, IFile, IGrid, IList, IPause, IPlug, IPlus, IShield, ISliders, ISpark, IStar, IUser, IUsers } from "./Icons";
 
 const nl = ({ isActive }: { isActive: boolean }) => "nl" + (isActive ? " active" : "");
 
@@ -29,6 +29,7 @@ export function StudentLayout() {
           <NavLink className={nl} to="/jobs"><IStar />{t("Jobs for you")}{unseen > 0 && <span className="nbadge">{unseen}</span>}</NavLink>
           <NavLink className={nl} to="/tracker"><IBriefcase />{t("Job Tracker")}</NavLink>
           <NavLink className={nl} to="/resume"><IFile />{t("Resume Builder")}</NavLink>
+          <NavLink className={nl} to="/documents"><IUser />{t("My documents")}</NavLink>
           <NavLink className={nl} to="/points"><IShield />{t("Points & Guarantee")}</NavLink>
           <NavLink className={nl} to="/advisor"><IChat />{t("Advisor Hub")}</NavLink>
           <NavLink className={nl} to="/notifications"><IBell />{t("Notifications")}</NavLink>
@@ -71,6 +72,7 @@ export function StaffLayout() {
           <NavLink className={nl} to="/staff/onboarding"><IPlus />{t("Onboarding")}</NavLink>
           <NavLink className={nl} to="/staff/notifications"><IBell />{t("Alerts")}</NavLink>
           <NavLink className={nl} to="/staff/resumes"><IFile />{t("Resume Studio")}</NavLink>
+          <NavLink className={nl} to="/staff/documents"><IUser />{t("Student documents")}</NavLink>
           <div className="ng">{t("OPPORTUNITIES")}</div>
           <NavLink className={nl} to="/staff/jobs"><IBriefcase />{t("Job Radar")}</NavLink>
           <div className="ng">{t("INSIGHTS")}</div>

@@ -7,7 +7,7 @@ import uuid
 from datetime import date, datetime
 
 from sqlalchemy import (
-    JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, func,
+    JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint, func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -172,6 +172,50 @@ class ProfileTask(Base):
     student_id: Mapped[str] = mapped_column(ForeignKey("students.id"))
     task: Mapped[str] = mapped_column(String(20))  # cv | github | headshot | linkedin
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Deliverable(TimestampMixin, Base):
+    """One version of a student's CV, LinkedIn or GitHub. Versions are only added, never edited or deleted."""
+    __tablename__ = "deliverables"
+    __table_args__ = (UniqueConstraint("student_id", "kind", "version", name="uq_deliverable_version"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    student_id: Mapped[str] = mapped_column(ForeignKey("students.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))  # cv | linkedin | github
+    version: Mapped[int] = mapped_column(Integer)
+    url: Mapped[str | None] = mapped_column(String(500))  # linkedin, github
+    filename: Mapped[str | None] = mapped_column(String(255))  # cv; the bytes live in deliverable_files
+    size: Mapped[int | None] = mapped_column(Integer)
+    sha256: Mapped[str | None] = mapped_column(String(64))
+    # waiting_team | waiting_student | changes_requested | approved | replaced
+    status: Mapped[str] = mapped_column(String(20), default="waiting_team")
+    submitted_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    student_ok_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    team_ok_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    team_ok_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # both said yes
+    note: Mapped[str | None] = mapped_column(Text)  # what the team asked to change
+    # None | saved | already_there | different_value | no_field | not_linked | error | check (look at Notion by hand)
+    notion_status: Mapped[str | None] = mapped_column(String(20))
+    notion_detail: Mapped[str | None] = mapped_column(Text)
+    notion_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DeliverableFile(Base):
+    """The PDF itself, in its own table so listing deliverables never loads it."""
+    __tablename__ = "deliverable_files"
+    deliverable_id: Mapped[str] = mapped_column(ForeignKey("deliverables.id", ondelete="CASCADE"), primary_key=True)
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class DeliverableEvent(TimestampMixin, Base):
+    """History: who did what to each version, and when."""
+    __tablename__ = "deliverable_events"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    deliverable_id: Mapped[str] = mapped_column(ForeignKey("deliverables.id", ondelete="CASCADE"), index=True)
+    # submitted | team_ok | student_ok | approved | changes_requested | replaced | notion
+    kind: Mapped[str] = mapped_column(String(20))
+    actor_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    detail: Mapped[str | None] = mapped_column(Text)
 
 
 class Session(TimestampMixin, Base):

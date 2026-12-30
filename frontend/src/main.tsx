@@ -19,6 +19,7 @@ import StaffStudent from "./pages/StaffStudent";
 import Onboarding from "./pages/Onboarding";
 import { StaffResume, StaffResumes } from "./pages/StaffResumes";
 import { TemplateEditor, TemplateLibrary } from "./pages/ResumeTemplates";
+import { Documents, StaffDocument, StaffDocuments } from "./pages/Documents";
 import JobRadar from "./pages/JobRadar";
 import JobsForYou from "./pages/JobsForYou";
 import JobTracking from "./pages/JobTracking";
@@ -54,6 +55,7 @@ function App() {
         <Route path="/tracker" element={<Tracker />} />
         <Route path="/jobs" element={<JobsForYou />} />
         <Route path="/resume" element={<Resume />} />
+        <Route path="/documents" element={<Documents />} />
         <Route path="/points" element={<Points />} />
         <Route path="/advisor" element={<AdvisorHub />} />
         <Route path="/notifications" element={<Notifications />} />
@@ -71,6 +73,8 @@ function App() {
         <Route path="/staff/resumes/templates" element={<TemplateLibrary />} />
         <Route path="/staff/resumes/templates/:tid" element={<TemplateEditor />} />
         <Route path="/staff/resumes/:id" element={<StaffResume />} />
+        <Route path="/staff/documents" element={<StaffDocuments />} />
+        <Route path="/staff/documents/:id" element={<StaffDocument />} />
         <Route path="/admin" element={<AdminPauses />} />
         <Route path="/admin/rules" element={<AdminRules />} />
         <Route path="/admin/people" element={<AdminPeople />} />

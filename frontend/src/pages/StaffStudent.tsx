@@ -88,6 +88,10 @@ export default function StaffStudent() {
               <div style={{ flex: 1 }}><h2 className="h2" style={{ fontSize: 18 }}>{t("Resume")}</h2>
                 <div className="cap">{t("Build, comment, tailor with AI and approve in Resume Studio.")}</div></div>
               <Link className="btn bp sm" to={`/staff/resumes/${st.id}`}>{t("Open resume")}</Link></section>
+            <section className="card" style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+              <div style={{ flex: 1 }}><h2 className="h2" style={{ fontSize: 18 }}>{t("Documents")}</h2>
+                <div className="cap">{t("CV, LinkedIn and GitHub: review, approve and see the history.")}</div></div>
+              <Link className="btn bp sm" to={`/staff/documents/${st.id}`}>{t("Open documents")}</Link></section>
             <AssignTask studentId={st.id} first={st.name.split(" ")[0]} onDone={(m) => { toast(m); reload(); }} />
             <Adjust studentId={st.id} onDone={(m) => { toast(m); reload(); }} />
             <Offer studentId={st.id} offers={apps.data?.items || []} onDone={(m) => { toast(m); reload(); }} />

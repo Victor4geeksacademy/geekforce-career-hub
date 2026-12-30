@@ -139,7 +139,7 @@ def user_dict(u: User, history: dict | None = None) -> dict:
 
 def _history(db: Session, u: User) -> dict:
     """What would be lost by deleting this person for good."""
-    from ..models import Application, Interaction, PointsEvent, Session as SessionModel
+    from ..models import Application, Deliverable, Interaction, PointsEvent, Session as SessionModel
     h = {"students_advised": db.scalar(select(func.count(Student.id)).where(Student.advisor_id == u.id)) or 0,
          "sessions_led": db.scalar(select(func.count(SessionModel.id)).where(SessionModel.advisor_id == u.id)) or 0,
          "notes_written": db.scalar(select(func.count(Interaction.id)).where(Interaction.advisor_id == u.id)) or 0,
@@ -148,7 +148,8 @@ def _history(db: Session, u: User) -> dict:
         sid = u.student.id
         h.update({"points_events": db.scalar(select(func.count(PointsEvent.id)).where(PointsEvent.student_id == sid)) or 0,
                   "applications": db.scalar(select(func.count(Application.id)).where(Application.student_id == sid)) or 0,
-                  "sessions": db.scalar(select(func.count(SessionModel.id)).where(SessionModel.student_id == sid)) or 0})
+                  "sessions": db.scalar(select(func.count(SessionModel.id)).where(SessionModel.student_id == sid)) or 0,
+                  "documents": db.scalar(select(func.count(Deliverable.id)).where(Deliverable.student_id == sid)) or 0})
     return h
 
 

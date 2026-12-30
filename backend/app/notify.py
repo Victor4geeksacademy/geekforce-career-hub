@@ -30,6 +30,7 @@ LOCKED = {
     "deduction": "Point deductions",
     "inactivity": "Inactivity and pause updates",
     "missed_meetings": "Missed-meeting limit",
+    "documents": "Reviews of my CV, LinkedIn and GitHub",
 }
 
 

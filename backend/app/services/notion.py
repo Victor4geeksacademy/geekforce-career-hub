@@ -1,4 +1,4 @@
-"""Notion → Career Hub sync (read-only on the Notion side).
+"""Notion → Career Hub sync (read-only on the Notion side). The only writes to Notion are in deliverables_notion.py.
 
 Source: the "Miami Student Tracker | Part-Time" data source. Rows with GeekForce Status = Active are synced.
 Each student's "Job Application Tracker" (inside their Student's Tasks Sheet, linked through the

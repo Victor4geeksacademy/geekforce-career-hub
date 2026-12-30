@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     # Notion (roster sync, read-only)
     notion_token: str = ""
     notion_students_source_id: str = "f6fd23c5-65be-4d01-814c-981ae43174ea"  # Miami Student Tracker | Part-Time
+    # Copy approved deliverables (CV, LinkedIn, GitHub) to the tracker. Off until this token is set. It must be an
+    # integration with "Read content" and "Update content", shared only with the tracker.
+    notion_write_token: str = ""
+    notion_cv_property: str = "CV File"
+    notion_linkedin_property: str = "LinkedIn"
+    notion_github_property: str = "Github profile"  # doesn't exist in the USA tracker yet (Dec 2026)
 
     # Misc
     seed_demo: bool = False  # create demo users/data on startup if the database is empty

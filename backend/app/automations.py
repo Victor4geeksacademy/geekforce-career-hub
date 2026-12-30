@@ -29,6 +29,7 @@ EVENTS = {
     "job_response": "Student answered a shared job (interested, applied, not a fit)",
     "application_stage": "A shared job's application moved (phone screen, offer…)",
     "resume_approved": "Advisor approved a student's resume",
+    "deliverable_approved": "A student's CV, LinkedIn or GitHub was approved by the student and the team",
 }
 SCOPES = {"none": "Nothing (just start it)", "student": "A student", "cohort": "A cohort", "job": "A Job Radar job"}
 

@@ -191,7 +191,7 @@ def next_actions(db: DB, st: Student, r: Rules) -> list[dict]:
     if missing:
         acts.append({"title": L("Complete {n} profile task(s)", n=len(missing)),
                      "why": L("CV, GitHub, LinkedIn and headshot each earn points once."),
-                     "points": len(missing) * r.pts_profile_task, "link": "/resume"})
+                     "points": len(missing) * r.pts_profile_task, "link": "/documents" if missing != ["headshot"] else "/resume"})
     return acts[:4]
 
 

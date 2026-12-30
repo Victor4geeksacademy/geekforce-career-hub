@@ -18,6 +18,8 @@ The API serves the built web app, so production is **one Railway service plus on
 
 **Students:** dashboard with points gauge and guarantee status; a ranked "fastest way back to 80" list; Job Tracker (applications, recruiter outreach, LinkedIn posts, networking); AI Resume Builder with a .docx download and saved versions; Points & Guarantee page with a full ledger and the 7 guarantee conditions; pause requests; Advisor Hub with notes and homework; notifications and email preferences.
 
+**Student documents:** students submit their CV (PDF), LinkedIn and GitHub; the team approves or asks for changes, with versions and history. Approved versions can be copied to Notion (off by default). See `docs/DELIVERABLES.md`.
+
 **Notion roster sync:** active GeekForce students sync from the Miami Student Tracker every night, along with their stage, plan, cohort, advisor and JG deadline. Their Notion Job Application Tracker comes in as history. Advisors then activate each student with a starting balance, and the login goes out by email.
 
 **Advisors:** onboarding queue; student list sorted by risk, with stages; an interaction log (calls, Slack, WhatsApp, email) with follow-up reminders and private or shared notes; review and rejection of self-reported entries; a "needs your attention" feed; a student detail page; session logging with a **live preview of every point consequence before saving**; scheduling; manual adjustments (reason required); offer-rejection reports; project receipts; marking a student hired.
